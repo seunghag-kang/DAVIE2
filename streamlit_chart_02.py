@@ -4,7 +4,7 @@ import numpy as np
 
 st.write("Streamlit supports a wide range of data visualizations, including [Plotly, Altair, and Bokeh charts](https://docs.streamlit.io/develop/api-reference/charts). 📊 And with over 20 input widgets, you can easily make your data interactive!")
 
-all_users = ["Alice", "Bob", "Charly", "David", "Eve", "Frank", "Grace", "Heidi", "Ivan", "Judy"]
+all_users = ["Alice", "Bob", "Charly", "David", "Eve" ]
 with st.container(border=True):
     users = st.multiselect("Users", all_users, default=all_users)
     rolling_average = st.toggle("Rolling average")
@@ -17,3 +17,5 @@ if rolling_average:
 tab1, tab2, tab3, tab4 = st.tabs(["Chart", "Dataframe","Name", "Phone"])
 tab1.line_chart(data, height=250)
 tab2.dataframe(data, height=250, use_container_width=True)
+tab3.dataframe(data, height=250, use_container_width=True)
+tab4.bar_chart(data, height=250)
